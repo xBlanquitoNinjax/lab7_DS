@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD Productos</title>
+</head>
+<body>
+<h1>Productos - CRUD</h1>
+
+<form id="prodForm">
+    <input type="hidden" id="id">
+    <label>Nombre: <input type="text" id="nombre" required></label><br>
+    <label>Precio: <input type="number" step="0.01" id="precio" required></label><br>
+    <label>Categoría: <input type="text" id="categoria"></label><br>
+    <label>Stock: <input type="number" id="stock"></label><br>
+    <button type="submit">Guardar</button>
+    <button type="button" onclick="resetForm()">Nuevo</button>
+</form>
+
+<h2>Listado</h2>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th><th>Nombre</th><th>Precio</th><th>Categoría</th><th>Stock</th><th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody id="tabla-body"></tbody>
+</table>
+
+<script src="productos.js"></script>
+</body>
+</html>

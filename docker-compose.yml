@@ -1,0 +1,52 @@
+version: '3.9'
+
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: lab7-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Fabio12345+
+      POSTGRES_DB: lab7db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  clientes:
+    build: ./clientes-app
+    container_name: clientes-container
+    ports:
+      - "8081:8080"
+    depends_on:
+      - postgres
+
+  productos:
+    build: ./productos-app
+    container_name: productos-container
+    ports:
+      - "8082:8080"
+    depends_on:
+      - postgres
+
+  proveedores:
+    build: ./proveedores-app
+    container_name: proveedores-container
+    ports:
+      - "8083:8080"
+    depends_on:
+      - postgres
+
+  balanceador:
+    image: nginx:latest
+    container_name: lab7-balanceador
+    ports:
+      - "9000:80"
+    volumes:
+      - ./balanceador/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./balanceador:/usr/share/nginx/html:ro
+    depends_on:
+      - clientes
+      - productos
+      - proveedores

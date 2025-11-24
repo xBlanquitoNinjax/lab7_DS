@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD Proveedores</title>
+</head>
+<body>
+<h1>Proveedores - CRUD</h1>
+
+<form id="provForm">
+    <input type="hidden" id="id">
+    <label>Nombre: <input type="text" id="nombre" required></label><br>
+    <label>Contacto: <input type="text" id="contacto"></label><br>
+    <label>Teléfono: <input type="text" id="telefono"></label><br>
+    <label>Dirección: <input type="text" id="direccion"></label><br>
+    <label>RUC: <input type="text" id="ruc"></label><br>
+    <button type="submit">Guardar</button>
+    <button type="button" onclick="resetForm()">Nuevo</button>
+</form>
+
+<h2>Listado</h2>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th><th>Nombre</th><th>Contacto</th><th>Teléfono</th><th>Dirección</th><th>RUC</th><th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody id="tabla-body"></tbody>
+</table>
+
+<script src="proveedores.js"></script>
+</body>
+</html>

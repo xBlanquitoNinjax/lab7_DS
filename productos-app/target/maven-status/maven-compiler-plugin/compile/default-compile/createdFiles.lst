@@ -1,0 +1,4 @@
+com\lab7\productos\model\Producto.class
+com\lab7\productos\repository\ProductoRepository.class
+com\lab7\productos\controller\ProductoController.class
+com\lab7\productos\ProductosApplication.class

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD Clientes</title>
+</head>
+<body>
+<h1>Clientes - CRUD</h1>
+
+<form id="clienteForm">
+    <input type="hidden" id="id">
+    <label>Nombre: <input type="text" id="nombre" required></label><br>
+    <label>Correo: <input type="email" id="correo" required></label><br>
+    <label>Teléfono: <input type="text" id="telefono"></label><br>
+    <label>Dirección: <input type="text" id="direccion"></label><br>
+    <button type="submit">Guardar</button>
+    <button type="button" onclick="resetForm()">Nuevo</button>
+</form>
+
+<h2>Listado</h2>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Dirección</th><th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody id="tabla-body"></tbody>
+</table>
+
+<script src="clientes.js"></script>
+</body>
+</html>

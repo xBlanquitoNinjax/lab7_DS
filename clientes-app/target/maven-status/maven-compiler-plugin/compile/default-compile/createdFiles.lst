@@ -1,0 +1,4 @@
+com\lab7\clientes\controller\ClienteController.class
+com\lab7\clientes\ClientesApplication.class
+com\lab7\clientes\model\Cliente.class
+com\lab7\clientes\repository\ClienteRepository.class
